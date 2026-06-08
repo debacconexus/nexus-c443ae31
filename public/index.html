@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>History Department Education Culture Tracker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #07192f 0%, #0a2040 100%);
+            min-height: 100vh;
+            color: #ffffff;
+        }
+        
+        .status-bar {
+            background: #07192f;
+            padding: 8px 20px;
+            font-size: 12px;
+            font-weight: 500;
+            border-bottom: 1px solid #33e0c4;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .status-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .igm-status {
+            color: #33e0c4;
+            font-weight: 600;
+        }
+        
+        .status-right {
+            color: #ffca58;
+        }
+        
+        .header {
+            background: #07192f;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 2px solid #33e0c4;
+        }
+        
+        .header h1 {
+            color: #ffca58;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .header p {
+            color: #33e0c4;
+            font-size: 16px;
+        }
+        
+        .nav-tabs {
+            background: #0a2040;
+            padding: 0 20px;
+            display: flex;
+            gap: 0;
+            border-bottom: 1px solid #33e0c4;
+        }
+        
+        .nav-tab {
+            background: none;
+            border: none;
+            color: #ffffff;
+            padding: 15px 25px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-tab.active {
+            background: #33e0c4;
+            color: #07192f;
+            border-bottom-color: #ffca58;
+        }
+        
+        .nav-tab:hover:not(.active) {
+            background: rgba(51, 224, 196, 0.1);
+            border-bottom-color: #33e0c4;
+        }
+        
+        .main-content {
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .metric-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid #33e0c4;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .metric-value {
+            font-size: 36px;
+            font-weight: 700;
+            color: #ffca58;
+            margin-bottom: 8px;
+        }
+        
+        .metric-label {
+            color: #33e0c4;
+            font-weight: 500;
+        }
+        
+        .form-container {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid #33e0c4;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group label {
+            color: #33e0c4;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid #33e0c4;
+            border-radius: 5px;
+            padding: 12px;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+        }
+        
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .btn {
+            background: #33e0c4;
+            color: #07192f;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background: #ffca58;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: #33e0c4;
+            border: 1px solid #33e0c4;
+        }
+        
+        .btn-secondary:hover {
+            background: #33e0c4;
+            color: #07192f;
+        }
+        
+        .search-bar {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid #33e0c4;
+            border-radius: 25px;
+            padding: 12px 20px;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            width: 100%;
+            max-width: 400px;
+            margin-bottom: 20px;
+        }
+        
+        .search-bar::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .data-table {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid #33e0c4;
+            border-radius: 10px;
+            overflow: hidden;
+            width: 100%;
+        }
+        
+        .data-table th {
+            background: #33e0c4;
+            color: #07192f;
+            padding: 15px;
+            font-weight: 600;
+            text-align: left;
+        }
+        
+        .data-table td {
+            padding: 15px;
+            border-bottom: 1px solid rgba(51, 224, 196, 0.2);
+        }
+        
+        .data-table tr:hover {
+            background: rgba(51, 224, 196, 0.1);
+        }
+        
+        .log-entry {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid #33e0c4;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .log-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .log-title {
+            color: #ffca58;
+            font-weight: 600;
+        }
+        
+        .log-date {
+            color: #33e0c4;
+            font-size: 12px;
+        }
+        
+        .log-content {
+            color: #ffffff;
+            line-height: 1.5;
+        }
+        
+        .footer {
+            background: #07192f;
+            border-top: 2px solid #33e0c4;
+            padding: 20px;
+            text-align: center;
+            margin-top: 50px;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .footer-links span {
+            color: #33e0c4;
+            font-weight: 500;
+        }
+        
+        .footer-links .separator {
+            color: #ffca58;
+            font-weight: 600;
+        }
+        
+        .section-title {
+            color: #ffca58;
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #33e0c4;
+            padding-bottom: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-tabs {
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+            
+            .status-bar {
+                flex-direction: column;
+                gap: 5px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="status-bar">
+        <div class="status-left">
+            <span class="igm-status">IGM Status: Active</span>
+            <span>System Online</span>
+        </div>
+        <div class="status-right">
+            <span id="current-time"></span>
+        </div>
+    </div>
+
+    <div class="header">
+        <h1>History Department Education Culture Tracker</h1>
+        <p>Comprehensive tracking system for student engagement, faculty research, and curriculum outcomes</p>
+    </div>
+
+    <div class="nav-tabs">
+        <button class="nav-tab active" onclick="showTab('dashboard')">Dashboard</button>
+        <button class="nav-tab" onclick="showTab('intake')">Student Intake</button>
+        <button class="nav-tab" onclick="showTab('faculty')">Faculty Research</button>
+        <button class="nav-tab" onclick="showTab('curriculum')">Curriculum</button>
+        <button class="nav-tab" onclick="showTab('contact-log')">Contact Log</button>
+        <button class="nav-tab" onclick="showTab('search')">Search & Reports</button>
+    </div>
+
+    <div class="main-content">
+        <!-- Dashboard Tab -->
+        <div id="dashboard" class="tab-content active">
+            <h2 class="section-title">Department Overview</h2>
+            <div class="dashboard">
+                <div class="metric-card">
+                    <div class="metric-value">324</div>
+                    <div class="metric-label">Active Students</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">18</div>
+                    <div class="metric-label">Faculty Members</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">45</div>
+                    <div class="metric-label">Research Projects</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">12</div>
+                    <div class="metric-label">Active Courses</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">89%</div>
+                    <div class="metric-label">Engagement Rate</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">156</div>
+                    <div class="metric-label">Recent Interactions</div>
+                </div>
+            </div>
+            
+            <h3 style="color: #33e0c4; margin-bottom: 15px;">Recent Activity</h3>
+            <div class="log-entry">
+                <div class="log-header">
+                    <div class="log-title">New Student Enrollment - Medieval History</div>
+                    <div class="log-date">Today, 2:30 PM</div>
+                </div>
+                <div class="log-content">Sarah Johnson enrolled in HIST-340: Medieval European Society. Initial assessment shows strong interest in social history research.</div>
+            </div>
+            
+            <div class="log-entry">
+                <div class="log-header">
+                    <div class="log-title">Faculty Research Update</div>
+                    <div class="log-date">Yesterday, 4:15 PM</div>
+                </div>
+                <div class="log-content">Dr. Martinez completed Phase 2 of the Civil Rights Documentation Project. Next milestone scheduled for March 2024.</div>
+            </div>
+        </div>
+
+        <!-- Student Intake Tab -->
+        <div id="intake" class="tab-content">
+            <h2 class="section-title">Student Intake Form</h2>
+            <div class="form-container">
+                <form id="studentIntakeForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Student ID</label>
+                            <input type="text" placeholder="Enter student ID" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" placeholder="Enter full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" placeholder="Enter email address" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Academic Level</label>
+                            <select required>
+                                <option value="">Select level</option>
+                                <option value="undergraduate">Undergraduate</option>
+                                <option value="graduate">Graduate</option>
+                                <option value="doctoral">Doctoral</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Major/Concentration</label>
+                            <select required>
+                                <option value="">Select concentration</option>
+                                <option value="american-history">American History</option>
+                                <option value="european-history">European History</option>
+                                <option value="world-history">World History</option>
+                                <option value="medieval-studies">Medieval Studies</option>
+                                <option value="modern-history">Modern History</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Enrollment Date</label>
+                            <input type="date" required>
+                        </div>
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <label>Research Interests</label>
+                            <textarea placeholder="Describe research interests and academic goals"></textarea>
+                        </div>
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <label>Previous Academic Background</label>
+                            <textarea placeholder="Describe previous academic experience and relevant coursework"></textarea>
+                        </div>
+                    </div>
+                    <div style="margin-top: 20px; display: flex; gap: 15px;">
+                        <button type="submit" class="btn">Submit Intake Form</button>
+                        <button type="reset" class="btn btn-secondary">Clear Form</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Faculty Research Tab -->
+        <div id="faculty" class="tab-content">
+            <h2 class="section-title">Faculty Research Management</h2>
+            <div class="form-container">
+                <h3 style="color: #33e0c4; margin-bottom: 15px;">Add Research Project</h3>
+                <form id="facultyResearchForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Faculty Name</label>
+                            <input type="text" placeholder="Enter faculty name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Project Title</label>
+                            <input type="text" placeholder="Enter project title" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Research Area</label>
+                            <select required>
+                                <option value="">Select research area</option>
+                                <option value="ancient-history">Ancient History</option>
+                                <option value="medieval-history">Medieval History</option>
+                                <option value="modern-history">Modern History</option>
+                                <option value="american-history">American History</option>
+                                <option value="social-history">Social History</option>
+                                <option value="cultural-history">Cultural History</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Project Status</label>
+                            <select required>
+                                <option value="">Select status</option>
+                                <option value="planning">Planning</option>
+                                <option value="active">Active</option>
+                                <option value="review">Under Review</option>
+                                <option value="completed">Completed</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Start Date</label>
+                            <input type="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Expected Completion</label>
+                            <input type="date">
+                        </div>
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <label>Project Description</label>
+                            <textarea placeholder="Describe the research project objectives and methodology"></textarea>
+                        </div>
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <label>Funding Sources</label>
+                            <textarea placeholder="List funding sources and grant information"></textarea>
+                        </div>
+                    </div>
+                    <div style="margin-top: 20px; display: flex; gap: 15px;">
+                        <button type="submit" class="btn">Add Research Project</button>
+                        <button type="reset" class="btn btn-secondary">Clear Form</button>
+                    </div>
+                </form>
